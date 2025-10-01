@@ -1,0 +1,26 @@
+<div xmlns:th="http://www.thymeleaf.org">
+    <h4>THỐNG KÊ DOANH THU THEO LOẠI HÀNG</h4>
+
+    <table class="table table-bordered mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Loại hàng</th>
+                <th>Tổng doanh thu</th>
+                <th>Số lượng bán</th>
+                <th>Giá cao nhất</th>
+                <th>Giá thấp nhất</th>
+                <th>Giá trung bình</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${reportData}">
+                <td th:text="${item.category.name}"></td>
+                <td th:text="${#numbers.formatCurrency(item.totalRevenue)}"></td>
+                <td th:text="${item.totalCount}"></td>
+                <td th:text="${#numbers.formatCurrency(item.maxPrice)}"></td>
+                <td th:text="${#numbers.formatCurrency(item.minPrice)}"></td>
+                <td th:text="${#numbers.formatCurrency(item.avgPrice)}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

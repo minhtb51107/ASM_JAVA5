@@ -1,0 +1,66 @@
+<div xmlns:th="http://www.thymeleaf.org">
+    <h4>QUẢN LÝ NGƯỜI DÙNG</h4>
+
+    <form th:action="@{/admin/accounts}" method="get" class="row g-3 mt-2">
+        <div class="col-auto"><input type="text" name="keywords" class="form-control" th:value="${keywords}" placeholder="Nhập username..."></div>
+        <div class="col-auto"><button type="submit" class="btn btn-primary">Tìm kiếm</button></div>
+    </form>
+
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    [[${accountForm.username == null ? 'Thêm mới' : 'Cập nhật'}]]
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/admin/accounts/save}" th:object="${accountForm}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Username:</label>
+                            <input type="text" th:field="*{username}" class="form-control" th:readonly="${accountForm.username != null}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Họ và tên:</label>
+                            <input type="text" th:field="*{fullname}" class="form-control" required>
+                        </div>
+                         <div class="mb-3">
+                            <label class="form-label">Email:</label>
+                            <input type="email" th:field="*{email}" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mật khẩu:</label>
+                            <input type="password" th:field="*{password}" class="form-control" th:required="${accountForm.username == null}">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" th:field="*{admin}" class="form-check-input">
+                            <label class="form-check-label">Là Admin?</label>
+                        </div>
+                        <button class="btn btn-primary">Lưu</button>
+                        <a th:href="@{/admin/accounts}" class="btn btn-secondary">Làm mới</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <table class="table table-bordered">
+                <thead><tr><th>Username</th><th>Họ tên</th><th>Email</th><th>Vai trò</th><th></th></tr></thead>
+                <tbody>
+                    <tr th:each="acc : ${accountPage.content}">
+                        <td th:text="${acc.username}"></td>
+                        <td th:text="${acc.fullname}"></td>
+                        <td th:text="${acc.email}"></td>
+                        <td>
+                            <span th:if="${acc.isAdmin}" class="badge bg-success">Admin</span>
+                            <span th:unless="${acc.isAdmin}" class="badge bg-secondary">User</span>
+                        </td>
+                        <td>
+                            <a th:href="@{|/admin/accounts/edit/${acc.username}|}" class="btn btn-warning btn-sm">Sửa</a>
+                            <a th:href="@{|/admin/accounts/delete/${acc.username}|}" onclick="return confirm('Bạn chắc chắn xóa?')" class="btn btn-danger btn-sm">Xóa</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <nav th:replace="~{admin/product/_index.html :: nav}"></nav>
+        </div>
+    </div>
+</div>

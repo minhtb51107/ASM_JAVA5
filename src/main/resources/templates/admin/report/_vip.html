@@ -1,0 +1,22 @@
+<div xmlns:th="http://www.thymeleaf.org">
+    <h4>TOP 10 KHÁCH HÀNG THÂN THIẾT</h4>
+
+    <table class="table table-bordered mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Tên khách hàng</th>
+                <th>Tổng tiền đã mua</th>
+                <th>Ngày mua đầu tiên</th>
+                <th>Ngày mua sau cùng</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="vip : ${vipCustomers}">
+                <td th:text="${vip.customer.fullname}"></td>
+                <td th:text="${#numbers.formatCurrency(vip.totalAmount)}"></td>
+                <td th:text="${#dates.format(vip.firstPurchaseDate, 'dd-MM-yyyy')}"></td>
+                <td th:text="${#dates.format(vip.lastPurchaseDate, 'dd-MM-yyyy')}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

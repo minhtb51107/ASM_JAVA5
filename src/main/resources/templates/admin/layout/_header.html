@@ -1,0 +1,5 @@
+<header class="d-flex justify-content-end align-items-center p-3 mb-3 border-bottom">
+    <div th:if="${session.user != null}">
+        Xin chào, <b th:text="${session.user.fullname}"></b> | <a th:href="@{/auth/logout}">Đăng xuất</a>
+    </div>
+</header>

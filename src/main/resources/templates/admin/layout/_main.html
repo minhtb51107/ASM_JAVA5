@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+    <div class="d-flex">
+        <div th:replace="~{/admin/layout/_sidebar.html}"></div>
+        <div class="container-fluid">
+            <header th:replace="~{/admin/layout/_header.html}"></header>
+            <main class="p-3">
+                <div th:include="${content}"></div>
+            </main>
+        </div>
+    </div>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

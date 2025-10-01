@@ -1,0 +1,37 @@
+<div class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark" style="width: 280px; min-height: 100vh;">
+    <a href="/admin/home/index" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+        <span class="fs-4">ADMINISTRATION</span>
+    </a>
+    <hr>
+    <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item">
+            <a th:href="@{/admin/home/index}" class="nav-link text-white">Dashboard</a>
+        </li>
+        <li>
+            <a th:href="@{/admin/categories}" class="nav-link text-white">Quản lý Loại hàng</a>
+        </li>
+        <li>
+            <a th:href="@{/admin/products}" class="nav-link text-white">Quản lý Sản phẩm</a>
+        </li>
+        <li>
+            <a th:href="@{/admin/accounts}" class="nav-link text-white">Quản lý Người dùng</a>
+        </li>
+        <li>
+            <a th:href="@{/admin/orders}" class="nav-link text-white">Quản lý Đơn hàng</a>
+        </li>
+         <li>
+            <a th:href="@{/admin/reports}" class="nav-link text-white">Báo cáo - Thống kê</a>
+        </li>
+        <li>
+    <a href="#reportSubmenu" data-bs-toggle="collapse" class="nav-link text-white">
+        Báo cáo - Thống kê
+    </a>
+    <ul class="collapse list-unstyled" id="reportSubmenu">
+        <li><a th:href="@{/admin/reports/revenue-by-category}" class="nav-link text-white ps-4">Doanh thu theo loại</a></li>
+        <li><a th:href="@{/admin/reports/vip-customers}" class="nav-link text-white ps-4">Khách hàng VIP</a></li>
+    </ul>
+</li>
+    </ul>
+    <hr>
+    <a th:href="@{/home/index}" class="nav-link text-white">Trở về trang bán hàng</a>
+</div>

@@ -1,0 +1,15 @@
+<div th:unless="${session.user == null}" class="d-flex align-items-center">
+    <a th:href="@{/cart/view}" class="me-3">Giỏ hàng</a>
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+            <span th:text="${session.user.fullname}"></span>
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+            <li><a class="dropdown-item" th:href="@{/account/edit-profile}">Cập nhật tài khoản</a></li>
+            <li><a class="dropdown-item" th:href="@{/account/change-password}">Đổi mật khẩu</a></li>
+            <li><a class="dropdown-item" th:href="@{/order/list}">Lịch sử đặt hàng</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" th:href="@{/auth/logout}">Đăng xuất</a></li>
+        </ul>
+    </div>
+</div>

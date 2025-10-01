@@ -1,0 +1,21 @@
+<div xmlns:th="http://www.thymeleaf.org" th:if="${order != null}">
+    <a th:href="@{/admin/orders}" class="btn btn-secondary mb-3">Quay lại danh sách</a>
+    <h4>CHI TIẾT ĐƠN HÀNG #[[${order.id}]]</h4>
+    <div class="row mt-3">
+        <div class="col-md-6"><strong>Ngày đặt:</strong> <span th:text="${#dates.format(order.createDate, 'dd-MM-yyyy')}"></span></div>
+        <div class="col-md-6 text-end"><strong>Người đặt:</strong> <span th:text="${order.account.fullname}"></span></div>
+        <div class="col-12 mt-2"><strong>Địa chỉ giao hàng:</strong> <span th:text="${order.address}"></span></div>
+    </div>
+    <h5 class="mt-4">Danh sách sản phẩm</h5>
+    <table class="table table-bordered mt-2">
+        <thead><tr><th>Sản phẩm</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th></tr></thead>
+        <tbody>
+            <tr th:each="detail : ${order.orderDetails}">
+                <td th:text="${detail.product.name}"></td>
+                <td th:text="${#numbers.formatCurrency(detail.price)}"></td>
+                <td th:text="${detail.quantity}"></td>
+                <td th:text="${#numbers.formatCurrency(detail.price * detail.quantity)}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

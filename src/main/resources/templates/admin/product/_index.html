@@ -1,0 +1,94 @@
+<div xmlns:th="http://www.thymeleaf.org">
+    <h4>QUẢN LÝ SẢN PHẨM</h4>
+
+    <form th:action="@{/admin/products}" method="get" class="row g-3 mt-2">
+        <div class="col-auto">
+            <input type="text" name="keywords" class="form-control" th:value="${keywords}" placeholder="Nhập tên sản phẩm...">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        </div>
+    </form>
+
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <div class="card">
+                 <div class="card-header">
+                    [[${productForm.id == null ? 'Thêm mới Sản phẩm' : 'Cập nhật Sản phẩm'}]]
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/admin/products/save}" th:object="${productForm}" method="post" enctype="multipart/form-data">
+                        <input type="hidden" th:field="*{id}">
+                        <div class="mb-3">
+                            <label class="form-label">Tên sản phẩm:</label>
+                            <input type="text" th:field="*{name}" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Giá:</label>
+                            <input type="number" th:field="*{price}" class="form-control" step="1000" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Hình ảnh:</label>
+                            <input type="file" name="image_file" class="form-control">
+                            <input type="hidden" th:field="*{image}"> </div>
+                        <div class="mb-3">
+                            <label class="form-label">Loại hàng:</label>
+                            <select th:field="*{category.id}" class="form-select">
+                                <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                            </select>
+                        </div>
+                         <div class="mb-3 form-check">
+                            <input type="checkbox" th:field="*{available}" class="form-check-input">
+                            <label class="form-check-label">Còn hàng?</label>
+                        </div>
+                        <button class="btn btn-primary">Lưu</button>
+                        <a th:href="@{/admin/products}" class="btn btn-secondary">Làm mới</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Hình ảnh</th>
+                        <th>Loại hàng</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="prod : ${productPage.content}">
+                        <td th:text="${prod.id}"></td>
+                        <td th:text="${prod.name}"></td>
+                        <td th:text="${#numbers.formatCurrency(prod.price)}"></td>
+                        <td>
+                            <img th:src="@{|/images/${prod.image}|}" width="80" class="img-fluid">
+                        </td>
+                        <td th:text="${prod.category.name}"></td>
+                        <td>
+                            <a th:href="@{|/admin/products/edit/${prod.id}|}" class="btn btn-warning btn-sm">Sửa</a>
+                            <a th:href="@{|/admin/products/delete/${prod.id}|}" onclick="return confirm('Bạn có chắc muốn xóa?')" class="btn btn-danger btn-sm">Xóa</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <nav th:if="${productPage.totalPages > 1}">
+                <ul class="pagination">
+                    <li class="page-item" th:classappend="${productPage.first ? 'disabled' : ''}">
+                        <a class="page-link" th:href="@{/admin/products(p=${productPage.number - 1}, keywords=${keywords})}">Trước</a>
+                    </li>
+                    <li class="page-item" th:each="i : ${#numbers.sequence(0, productPage.totalPages - 1)}" th:classappend="${i == productPage.number ? 'active' : ''}">
+                        <a class="page-link" th:href="@{/admin/products(p=${i}, keywords=${keywords})}" th:text="${i + 1}"></a>
+                    </li>
+                    <li class="page-item" th:classappend="${productPage.last ? 'disabled' : ''}">
+                        <a class="page-link" th:href="@{/admin/products(p=${productPage.number + 1}, keywords=${keywords})}">Sau</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="row mt-3" xmlns:th="http://www.thymeleaf.org" th:object="${product}">
+    <div class="col-md-5">
+        <img class="img-fluid rounded" th:src="@{|/images/*{image}|}" th:alt="*{name}">
+    </div>
+    <div class="col-md-7">
+        <h2 class="text-primary" th:text="*{name}"></h2>
+        <h4 class="text-danger mt-3" th:text="${#numbers.formatCurrency(product.price)}"></h4>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Danh mục: <b th:text="*{category.name}"></b></li>
+            <li class="list-group-item">Ngày đăng: <i th:text="${#dates.format(product.createDate, 'dd-MM-yyyy')}"></i></li>
+            <li class="list-group-item">Tình trạng: 
+                <span th:if="*{available}" class="badge bg-success">Còn hàng</span>
+                <span th:unless="*{available}" class="badge bg-danger">Hết hàng</span>
+            </li>
+        </ul>
+        <div class="mt-4">
+            <a th:href="@{|/cart/add/*{id}|}" class="btn btn-primary btn-lg">
+                Thêm vào giỏ hàng
+            </a>
+        </div>
+    </div>
+    <div class="col-12 mt-4">
+        <h4 class="border-bottom pb-2">Mô tả sản phẩm</h4>
+        <p>
+            Đây là phần mô tả chi tiết cho sản phẩm <b th:text="*{name}"></b>. 
+            Bạn có thể thêm một trường 'description' vào entity Product và hiển thị ở đây.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+    </div>
+</div>

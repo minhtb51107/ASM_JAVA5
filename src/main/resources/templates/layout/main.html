@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Java 5 Assignment</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+    <div class="container">
+        <header th:replace="~{/layout/_header.html}"></header>
+        <nav th:replace="~{/layout/_menu.html}"></nav>
+        <main>
+            <div th:include="${content}"></div>
+        </main>
+        <footer th:replace="~{/layout/_footer.html}"></footer>
+    </div>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
