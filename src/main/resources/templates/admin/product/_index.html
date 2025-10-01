@@ -37,10 +37,10 @@
                                 <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
                             </select>
                         </div>
-                         <div class="mb-3 form-check">
-                            <input type="checkbox" th:field="*{available}" class="form-check-input">
-                            <label class="form-check-label">Còn hàng?</label>
-                        </div>
+                         <div class="mb-3">
+    <label class="form-label">Số lượng tồn kho:</label>
+    <input type="number" th:field="*{quantity}" class="form-control" min="0" required>
+</div>
                         <button class="btn btn-primary">Lưu</button>
                         <a th:href="@{/admin/products}" class="btn btn-secondary">Làm mới</a>
                     </form>

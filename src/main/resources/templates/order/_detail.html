@@ -31,6 +31,6 @@
         </tbody>
     </table>
     <div class="text-end">
-         <h4>Tổng cộng: <span class="text-danger"></span></h4>
-    </div>
+     <h4>Tổng cộng: <span class="text-danger" th:text="${#numbers.formatCurrency(order.totalAmount)}"></span></h4>
+</div>
 </div>

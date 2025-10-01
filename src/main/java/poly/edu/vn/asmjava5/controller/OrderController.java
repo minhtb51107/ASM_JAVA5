@@ -53,6 +53,18 @@ public class OrderController {
 
     @PostMapping("/purchase")
     public String purchase(Model model, @RequestParam("address") String address) {
+    	
+    	for (CartItem item : cartService.getItems()) {
+            Product product = productService.findById(item.getProductId());
+            if (product.getQuantity() < item.getQuantity()) {
+                model.addAttribute("message", "Sản phẩm '" + product.getName() + "' không đủ số lượng tồn kho!");
+                model.addAttribute("cartItems", cartService.getItems());
+                model.addAttribute("totalAmount", cartService.getAmount());
+                model.addAttribute("content", "order/_checkout.html");
+                return "layout/main"; // Trả về trang checkout với thông báo lỗi
+            }
+        }
+    	
         Account currentUser = session.get("user");
         
         // 1. Tạo đối tượng Order

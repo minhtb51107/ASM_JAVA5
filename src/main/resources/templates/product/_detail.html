@@ -9,15 +9,18 @@
             <li class="list-group-item">Danh mục: <b th:text="*{category.name}"></b></li>
             <li class="list-group-item">Ngày đăng: <i th:text="${#dates.format(product.createDate, 'dd-MM-yyyy')}"></i></li>
             <li class="list-group-item">Tình trạng: 
-                <span th:if="*{available}" class="badge bg-success">Còn hàng</span>
-                <span th:unless="*{available}" class="badge bg-danger">Hết hàng</span>
-            </li>
+    <span th:if="*{quantity > 0}" class="badge bg-success">Còn hàng</span>
+    <span th:unless="*{quantity > 0}" class="badge bg-danger">Hết hàng</span>
+</li>
         </ul>
         <div class="mt-4">
-            <a th:href="@{|/cart/add/*{id}|}" class="btn btn-primary btn-lg">
-                Thêm vào giỏ hàng
-            </a>
-        </div>
+    <a th:if="*{quantity > 0}" th:href="@{|/cart/add/*{id}|}" class="btn btn-primary btn-lg">
+        Thêm vào giỏ hàng
+    </a>
+    <button th:unless="*{quantity > 0}" class="btn btn-danger btn-lg" disabled>
+        Hết hàng
+    </button>
+</div>
     </div>
     <div class="col-12 mt-4">
         <h4 class="border-bottom pb-2">Mô tả sản phẩm</h4>

@@ -27,4 +27,14 @@ public class Order implements Serializable{
 	
 	@OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
 	private List<OrderDetail> orderDetails;
+	
+	@Transient // Đánh dấu để JPA không tạo cột này trong CSDL
+    public double getTotalAmount() {
+        if (orderDetails == null) {
+            return 0;
+        }
+        return orderDetails.stream()
+            .mapToDouble(detail -> detail.getPrice() * detail.getQuantity())
+            .sum();
+    }
 }

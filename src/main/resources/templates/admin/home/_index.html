@@ -1,0 +1,38 @@
+<div xmlns:th="http://www.thymeleaf.org">
+    <h4>DASHBOARD</h4>
+    <div class="alert alert-info mt-3">
+        Chào mừng bạn đến với trang quản trị website!
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">SẢN PHẨM</div>
+                <div class="card-body">
+                    <h5 class="card-title">Quản lý sản phẩm</h5>
+                    <p class="card-text">Thêm, sửa, xóa và tìm kiếm các sản phẩm trong cửa hàng.</p>
+                    <a th:href="@{/admin/products}" class="btn btn-light">Đi đến</a>
+                </div>
+            </div>
+        </div>
+         <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">ĐƠN HÀNG</div>
+                <div class="card-body">
+                    <h5 class="card-title">Quản lý đơn hàng</h5>
+                    <p class="card-text">Xem danh sách các đơn hàng đã được đặt bởi khách hàng.</p>
+                     <a th:href="@{/admin/orders}" class="btn btn-light">Đi đến</a>
+                </div>
+            </div>
+        </div>
+         <div class="col-md-4">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-header">BÁO CÁO</div>
+                <div class="card-body">
+                    <h5 class="card-title">Xem thống kê</h5>
+                    <p class="card-text">Thống kê doanh thu theo loại hàng và danh sách khách hàng VIP.</p>
+                     <a th:href="@{/admin/reports}" class="btn btn-light">Đi đến</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,15 +1,29 @@
-<div th:unless="${session.user == null}" class="d-flex align-items-center">
-    <a th:href="@{/cart/view}" class="me-3">Giỏ hàng</a>
-    <div class="dropdown">
-        <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-            <span th:text="${session.user.fullname}"></span>
-        </button>
-        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-            <li><a class="dropdown-item" th:href="@{/account/edit-profile}">Cập nhật tài khoản</a></li>
-            <li><a class="dropdown-item" th:href="@{/account/change-password}">Đổi mật khẩu</a></li>
-            <li><a class="dropdown-item" th:href="@{/order/list}">Lịch sử đặt hàng</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" th:href="@{/auth/logout}">Đăng xuất</a></li>
-        </ul>
+<header class="row my-3 align-items-center">
+    <div class="col-md-6">
+        <h1>FPT POLYTECHNIC SHOP</h1>
     </div>
-</div>
+    <div class="col-md-6 text-end">
+        <div th:if="${session.user == null}">
+            <a th:href="@{/cart/view}" class="btn btn-outline-primary">Giỏ hàng</a>
+            <a th:href="@{/auth/login/form}" class="btn btn-primary ms-2">Đăng nhập</a>
+        </div>
+
+        <div th:unless="${session.user == null}" class="d-flex align-items-center justify-content-end">
+            <a th:href="@{/cart/view}" class="btn btn-outline-primary me-3">Giỏ hàng</a>
+            <div class="dropdown">
+                <button class="btn btn-success dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                    <span th:text="${session.user.fullname}"></span>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                    <li><a class="dropdown-item" th:href="@{/account/edit-profile}">Cập nhật tài khoản</a></li>
+                    <li><a class="dropdown-item" th:href="@{/account/change-password}">Đổi mật khẩu</a></li>
+                    <li><a class="dropdown-item" th:href="@{/order/list}">Lịch sử đặt hàng</a></li>
+                    <li th:if="${session.user.isAdmin}"><hr class="dropdown-divider"></li>
+                    <li th:if="${session.user.isAdmin}"><a class="dropdown-item" th:href="@{/admin/home/index}">Quản trị website</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" th:href="@{/auth/logout}">Đăng xuất</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header>

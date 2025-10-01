@@ -19,7 +19,7 @@ public class Account implements Serializable{
 	private String photo;
 	
 	@Column(name = "is_admin")
-	private boolean isAdmin = false;
+	private boolean admin = false;
 	
 	@OneToMany(mappedBy = "account")
 	private List<Order> orders;

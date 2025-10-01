@@ -5,14 +5,18 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import poly.edu.vn.asmjava5.entity.Category;
 import poly.edu.vn.asmjava5.entity.Product;
+import poly.edu.vn.asmjava5.repository.ProductRepository;
 import poly.edu.vn.asmjava5.service.CategoryService;
 import poly.edu.vn.asmjava5.service.ProductService;
+
+import org.springframework.web.bind.annotation.RequestParam; // Thêm import
 
 @Controller
 public class ProductController {
@@ -22,6 +26,9 @@ public class ProductController {
 
     @Autowired
     CategoryService categoryService;
+    
+    @Autowired
+    ProductRepository productRepository;
 
     // Load danh mục lên tất cả các trang
     @ModelAttribute("categories")
@@ -51,6 +58,22 @@ public class ProductController {
         model.addAttribute("product", product);
 
         model.addAttribute("content", "product/_detail.html");
+        return "layout/main";
+    }
+    
+ // 3. Xử lý tìm kiếm sản phẩm
+    @GetMapping("/product/search")
+    public String searchProducts(Model model, @RequestParam("keywords") String keywords) {
+        List<Product> products;
+        if (keywords != null && !keywords.isEmpty()) {
+            products = productService.findByNameContaining(keywords); // Giả sử bạn có hàm này trong service
+        } else {
+            products = productService.findAll();
+        }
+
+        model.addAttribute("products", products);
+        model.addAttribute("keywords", keywords);
+        model.addAttribute("content", "product/_search-result.html");
         return "layout/main";
     }
 }

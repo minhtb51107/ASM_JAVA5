@@ -11,4 +11,6 @@ public interface ProductRepository extends JpaRepository<Product, Integer>{
     List<Product> findByCategoryId(Integer categoryId);
  // Thêm phương thức tìm kiếm sản phẩm theo tên (không phân biệt hoa thường)
     Page<Product> findByNameContainingIgnoreCase(String name, Pageable pageable);
+    
+    List<Product> findByNameContainingIgnoreCase(String name);
 }

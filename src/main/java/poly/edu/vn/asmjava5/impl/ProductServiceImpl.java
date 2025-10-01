@@ -43,4 +43,9 @@ public class ProductServiceImpl implements ProductService {
     public void delete(Integer id) {
         pdao.deleteById(id);
     }
+    
+    @Override
+    public List<Product> findByNameContaining(String name) {
+        return pdao.findByNameContainingIgnoreCase(name);
+    }
 }

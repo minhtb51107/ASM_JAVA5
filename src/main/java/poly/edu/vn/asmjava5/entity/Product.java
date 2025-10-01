@@ -23,7 +23,8 @@ public class Product implements Serializable{
 	@Column(name = "create_date")
 	private Date createDate = new Date();
 	
-	private Boolean available;
+	//private Boolean available;
+	private Integer quantity;   // Thêm dòng này
 	
 	@ManyToOne
 	@JoinColumn(name = "category_id")
