@@ -12,4 +12,6 @@ public interface AccountRepository extends JpaRepository<Account, String> {
     Page<Account> findByUsernameContainingIgnoreCase(String username, Pageable pageable);
     
     Optional<Account> findByEmail(String email); // Thêm hàm này
+    
+    Optional<Account> findByActivationToken(String token);
 }

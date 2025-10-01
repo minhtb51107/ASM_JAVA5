@@ -40,19 +40,7 @@
                     </tr>
                 </tbody>
             </table>
-            <nav th:if="${categoryPage.totalPages > 1}">
-                <ul class="pagination">
-                    <li class="page-item" th:classappend="${categoryPage.first ? 'disabled' : ''}">
-                        <a class="page-link" th:href="@{/admin/categories(p=${categoryPage.number - 1})}">Trước</a>
-                    </li>
-                    <li class="page-item" th:each="i : ${#numbers.sequence(0, categoryPage.totalPages - 1)}" th:classappend="${i == categoryPage.number ? 'active' : ''}">
-                        <a class="page-link" th:href="@{/admin/categories(p=${i})}" th:text="${i + 1}"></a>
-                    </li>
-                    <li class="page-item" th:classappend="${categoryPage.last ? 'disabled' : ''}">
-                        <a class="page-link" th:href="@{/admin/categories(p=${categoryPage.number + 1})}">Sau</a>
-                    </li>
-                </ul>
-            </nav>
+            <div th:replace="~{admin/product/_index.html :: pagination(page=${categoryPage}, keywords='')}"></div>
         </div>
     </div>
 </div>

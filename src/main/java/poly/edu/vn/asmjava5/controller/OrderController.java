@@ -110,4 +110,15 @@ public class OrderController {
         model.addAttribute("content", "order/_detail.html");
         return "layout/main";
     }
+    
+ // --- THÊM TOÀN BỘ PHƯƠNG THỨC NÀY VÀO TRONG ORDERCONTROLLER ---
+    @GetMapping("/my-products")
+    public String myProducts(Model model) {
+        Account currentUser = session.get("user");
+        List<Product> products = productService.findPurchasedProductsByUsername(currentUser.getUsername());
+
+        model.addAttribute("products", products); // Đảm bảo biến "products" luôn được đặt vào model
+        model.addAttribute("content", "order/_my-products.html");
+        return "layout/main";
+    }
 }

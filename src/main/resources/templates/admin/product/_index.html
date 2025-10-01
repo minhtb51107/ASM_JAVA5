@@ -76,19 +76,20 @@
                     </tr>
                 </tbody>
             </table>
-            <nav th:if="${productPage.totalPages > 1}">
-                <ul class="pagination">
-                    <li class="page-item" th:classappend="${productPage.first ? 'disabled' : ''}">
-                        <a class="page-link" th:href="@{/admin/products(p=${productPage.number - 1}, keywords=${keywords})}">Trước</a>
-                    </li>
-                    <li class="page-item" th:each="i : ${#numbers.sequence(0, productPage.totalPages - 1)}" th:classappend="${i == productPage.number ? 'active' : ''}">
-                        <a class="page-link" th:href="@{/admin/products(p=${i}, keywords=${keywords})}" th:text="${i + 1}"></a>
-                    </li>
-                    <li class="page-item" th:classappend="${productPage.last ? 'disabled' : ''}">
-                        <a class="page-link" th:href="@{/admin/products(p=${productPage.number + 1}, keywords=${keywords})}">Sau</a>
-                    </li>
-                </ul>
-            </nav>
+            <div th:replace="~{:: pagination(page=${productPage}, keywords=${keywords})}"></div>
+            <nav th:fragment="pagination(page, keywords)" th:if="${page.totalPages > 1}">
+    <ul class="pagination">
+        <li class="page-item" th:classappend="${page.first ? 'disabled' : ''}">
+            <a class="page-link" th:href="@{${'?'}(p=${page.number - 1}, keywords=${keywords})}">Trước</a>
+        </li>
+        <li class="page-item" th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}" th:classappend="${i == page.number ? 'active' : ''}">
+            <a class="page-link" th:href="@{${'?'}(p=${i}, keywords=${keywords})}" th:text="${i + 1}"></a>
+        </li>
+        <li class="page-item" th:classappend="${page.last ? 'disabled' : ''}">
+            <a class="page-link" th:href="@{${'?'}(p=${page.number + 1}, keywords=${keywords})}">Sau</a>
+        </li>
+    </ul>
+</nav>
         </div>
     </div>
 </div>

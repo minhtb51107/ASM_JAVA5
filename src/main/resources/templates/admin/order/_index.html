@@ -6,25 +6,41 @@
     </form>
 
     <table class="table table-bordered mt-3">
-        <thead><tr><th>Mã ĐH</th><th>Khách hàng</th><th>Ngày đặt</th><th>Địa chỉ</th><th></th></tr></thead>
+        <thead>
+    <tr>
+        <th>Mã ĐH</th>
+        <th>Khách hàng</th>
+        <th>Ngày đặt</th>
+        <th>Địa chỉ</th>
+        <th>Trạng thái</th>
+        <th></th>
+    </tr>
+</thead>
         <tbody>
-            <tr th:each="o : ${orderPage.content}">
-                <td th:text="${o.id}"></td>
-                <td th:text="${o.account.username}"></td>
-                <td th:text="${#dates.format(o.createDate, 'dd-MM-yyyy')}"></td>
-                <td th:text="${o.address}"></td>
-                <td>
-                    <a th:href="@{|/admin/orders/detail/${o.id}|}" class="btn btn-info btn-sm">Xem</a>
-                    <a th:href="@{|/admin/orders/delete/${o.id}|}" onclick="return confirm('Bạn chắc chắn xóa?')" class="btn btn-danger btn-sm">Xóa</a>
-                </td>
-            </tr>
-        </tbody>
+    <tr th:each="o : ${orderPage.content}">
+        <td th:text="${o.id}"></td>
+        <td th:text="${o.account.username}"></td>
+        <td th:text="${#dates.format(o.createDate, 'dd-MM-yyyy')}"></td>
+        <td>
+            <form th:action="@{/admin/orders/update-status}" method="post">
+                <input type="hidden" name="orderId" th:value="${o.id}">
+                <div class="input-group">
+                    <select name="status" class="form-select form-select-sm">
+                        <option value="Đang xử lý" th:selected="${o.status == 'Đang xử lý'}">Đang xử lý</option>
+                        <option value="Đang giao" th:selected="${o.status == 'Đang giao'}">Đang giao</option>
+                        <option value="Đã hoàn thành" th:selected="${o.status == 'Đã hoàn thành'}">Đã hoàn thành</option>
+                        <option value="Đã hủy" th:selected="${o.status == 'Đã hủy'}">Đã hủy</option>
+                    </select>
+                    <button class="btn btn-primary btn-sm">Lưu</button>
+                </div>
+            </form>
+        </td>
+        <td>
+            <a th:href="@{|/admin/orders/detail/${o.id}|}" class="btn btn-info btn-sm">Xem</a>
+            <a th:href="@{|/admin/orders/delete/${o.id}|}" onclick="return confirm('Bạn chắc chắn xóa?')" class="btn btn-danger btn-sm">Xóa</a>
+        </td>
+    </tr>
+</tbody>
     </table>
-    <nav th:if="${orderPage.totalPages > 1}">
-        <ul class="pagination">
-            <li class="page-item" th:classappend="${orderPage.first ? 'disabled' : ''}"><a class="page-link" th:href="@{/admin/orders(p=${orderPage.number - 1}, keywords=${keywords})}">Trước</a></li>
-            <li class="page-item" th:each="i : ${#numbers.sequence(0, orderPage.totalPages - 1)}" th:classappend="${i == orderPage.number ? 'active' : ''}"><a class="page-link" th:href="@{/admin/orders(p=${i}, keywords=${keywords})}" th:text="${i + 1}"></a></li>
-            <li class="page-item" th:classappend="${orderPage.last ? 'disabled' : ''}"><a class="page-link" th:href="@{/admin/orders(p=${orderPage.number + 1}, keywords=${keywords})}">Sau</a></li>
-        </ul>
-    </nav>
+    <div th:replace="~{admin/product/_index.html :: pagination(page=${orderPage}, keywords=${keywords})}"></div>
 </div>

@@ -18,7 +18,7 @@
                 <td th:text="${order.id}"></td>
                 <td th:text="${#dates.format(order.createDate, 'dd-MM-yyyy')}"></td>
                 <td th:text="${order.address}"></td>
-                <td>Đang xử lý</td>
+                <td th:text="${order.status}"></td>
                 <td>
                     <a th:href="@{|/order/detail/${order.id}|}" class="btn btn-info btn-sm">Xem chi tiết</a>
                 </td>

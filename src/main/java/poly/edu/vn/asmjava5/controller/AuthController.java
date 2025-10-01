@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import net.bytebuddy.utility.RandomString;
 import poly.edu.vn.asmjava5.entity.Account;
@@ -49,16 +50,19 @@ public class AuthController {
                         @RequestParam("password") String password) {
         try {
             Account user = accountService.findById(username);
-            // So sánh mật khẩu đã mã hóa
             if (user != null && passwordEncoder.matches(password, user.getPassword())) {
-                session.set("user", user);
-                // ... code chuyển hướng giữ nguyên
-                String redirectUri = session.get("redirect-uri");
-                if (redirectUri != null && !redirectUri.isEmpty()) {
-                    session.remove("redirect-uri");
-                    return "redirect:" + redirectUri;
+                // KIỂM TRA TÀI KHOẢN ĐÃ KÍCH HOẠT CHƯA
+                if (!user.getEnabled()) {
+                    model.addAttribute("message", "Tài khoản của bạn chưa được kích hoạt. Vui lòng kiểm tra email!");
+                } else {
+                    session.set("user", user);
+                    String redirectUri = session.get("redirect-uri");
+                    if (redirectUri != null && !redirectUri.isEmpty()) {
+                        session.remove("redirect-uri");
+                        return "redirect:" + redirectUri;
+                    }
+                    return "redirect:/home/index";
                 }
-                return "redirect:/home/index";
             } else {
                 model.addAttribute("message", "Tên đăng nhập hoặc mật khẩu không đúng!");
             }
@@ -74,19 +78,54 @@ public class AuthController {
         model.addAttribute("content", "auth/_signup.html");
         return "layout/main";
     }
-
+    
     @PostMapping("/signup")
-    public String signup(Model model, @ModelAttribute("account") Account account) {
+    public String signup(Model model, @ModelAttribute("account") Account account, HttpServletRequest request) throws jakarta.mail.MessagingException {
         if (accountService.findById(account.getUsername()) != null) {
             model.addAttribute("message", "Tên đăng nhập đã tồn tại!");
         } else {
-            // Mã hóa mật khẩu trước khi lưu
-            account.setPassword(passwordEncoder.encode(account.getPassword()));
-            account.setAdmin(false);
-            accountService.create(account);
-            model.addAttribute("message", "Đăng ký thành công! Vui lòng đăng nhập.");
+            try {
+                String token = RandomString.make(64);
+                account.setPassword(passwordEncoder.encode(account.getPassword()));
+                account.setAdmin(false);
+                account.setEnabled(false); // Mặc định là chưa kích hoạt
+                account.setActivationToken(token);
+                accountService.create(account);
+
+                // Gửi email kích hoạt
+                String siteURL = request.getRequestURL().toString().replace(request.getServletPath(), "");
+                String activationLink = siteURL + "/auth/activate?token=" + token;
+                
+                String subject = "Vui lòng kích hoạt tài khoản của bạn";
+                String body = "<h4>Chào " + account.getFullname() + ",</h4>"
+                          + "<p>Cảm ơn bạn đã đăng ký. Vui lòng nhấn vào link bên dưới để kích hoạt tài khoản của bạn:</p>"
+                          + "<h3><a href=\"" + activationLink + "\">KÍCH HOẠT</a></h3>"
+                          + "<p>Trân trọng,</p>";
+                mailService.send(account.getEmail(), subject, body);
+
+                model.addAttribute("message", "Đăng ký thành công! Vui lòng kiểm tra email để kích hoạt tài khoản.");
+            } catch (MessagingException e) {
+                model.addAttribute("message", "Lỗi gửi email. Vui lòng thử lại sau.");
+            }
         }
         model.addAttribute("content", "auth/_signup.html");
+        return "layout/main";
+    }
+
+    // PHƯƠNG THỨC MỚI ĐỂ XỬ LÝ KÍCH HOẠT
+    @GetMapping("/activate")
+    public String activateAccount(Model model, @RequestParam("token") String token) {
+        Optional<Account> accountOpt = accountRepository.findByActivationToken(token);
+        if (accountOpt.isPresent()) {
+            Account account = accountOpt.get();
+            account.setEnabled(true);
+            account.setActivationToken(null); // Xóa token sau khi kích hoạt
+            accountService.update(account);
+            model.addAttribute("message", "Tài khoản của bạn đã được kích hoạt thành công! Vui lòng đăng nhập.");
+        } else {
+            model.addAttribute("message", "Token kích hoạt không hợp lệ!");
+        }
+        model.addAttribute("content", "auth/_login.html");
         return "layout/main";
     }
     

@@ -60,7 +60,7 @@
                     </tr>
                 </tbody>
             </table>
-            <nav th:replace="~{admin/product/_index.html :: nav}"></nav>
+            <div th:replace="~{admin/product/_index.html :: pagination(page=${accountPage}, keywords=${keywords})}"></div>
         </div>
     </div>
 </div>

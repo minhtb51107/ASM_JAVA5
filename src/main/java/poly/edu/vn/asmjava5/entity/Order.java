@@ -28,6 +28,8 @@ public class Order implements Serializable{
 	@OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
 	private List<OrderDetail> orderDetails;
 	
+	private String status = "Đang xử lý"; // Gán giá trị mặc định
+	
 	@Transient // Đánh dấu để JPA không tạo cột này trong CSDL
     public double getTotalAmount() {
         if (orderDetails == null) {

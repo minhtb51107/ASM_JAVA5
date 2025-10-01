@@ -55,4 +55,16 @@ public class OrderAdminController {
         orderRepository.deleteById(id);
         return "redirect:/admin/orders";
     }
+    
+    @PostMapping("/update-status")
+    public String updateStatus(@RequestParam("orderId") Long orderId,
+                               @RequestParam("status") String status) {
+        Optional<Order> orderOpt = orderRepository.findById(orderId);
+        if (orderOpt.isPresent()) {
+            Order order = orderOpt.get();
+            order.setStatus(status);
+            orderRepository.save(order);
+        }
+        return "redirect:/admin/orders";
+    }
 }

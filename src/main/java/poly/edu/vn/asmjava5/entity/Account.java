@@ -21,6 +21,11 @@ public class Account implements Serializable{
 	@Column(name = "is_admin")
 	private boolean admin = false;
 	
+	private Boolean enabled = false;
+    
+    @Column(name = "activation_token")
+    private String activationToken;
+	
 	@OneToMany(mappedBy = "account")
 	private List<Order> orders;
 }

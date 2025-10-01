@@ -1,0 +1,25 @@
+<div xmlns:th="http://www.thymeleaf.org">
+    <h3 class="mt-3">Các sản phẩm đã mua</h3>
+    <hr>
+    <div th:if="${products.isEmpty()}" class="alert alert-info mt-3">
+        Bạn chưa mua sản phẩm nào.
+    </div>
+    <div class="row mt-3">
+        <div th:each="p : ${products}" class="col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card h-100">
+                <a th:href="@{|/product/detail/${p.id}|}">
+                    <img class="card-img-top" th:src="@{|/images/${p.image}|}" th:alt="${p.name}" style="height: 200px; object-fit: cover;">
+                </a>
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <a th:href="@{|/product/detail/${p.id}|}" class="text-decoration-none" th:text="${p.name}"></a>
+                    </h5>
+                    <h6 class="card-subtitle mb-2 text-muted" th:text="${#numbers.formatCurrency(p.price)}"></h6>
+                </div>
+                <div class="card-footer text-center">
+                    <a th:href="@{|/product/detail/${p.id}|}" class="btn btn-info btn-sm">Xem chi tiết</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
